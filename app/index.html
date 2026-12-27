@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My game collection</title>
+<meta name="claude:search" content="A 3D shelf of a video game collection, styled like a console homebrew dashboard with aurora lights. Pick a platform to see its consoles and games as 3D models, open the game boxes, take out discs, press power on the consoles, and check condition and estimated value. Also: game library, console collection viewer, virtual shelf, coverflow.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Saira+Condensed:wght@600;800&family=Saira:wght@400;500;600;700&family=Titan+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="3D shelf. Use the arrow keys to browse, Enter to open and Escape to go back."></canvas>
+<header>
+  <button id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button>
+  <div id="where"><h1 id="title">My game collection</h1><p id="sub">Loading the shelf</p></div>
+  <div class="seg" role="group" aria-label="Currency"><button id="usd" aria-pressed="true">USD</button><button id="tl" aria-pressed="false">TL</button></div>
+  <button id="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span>Find</span></button>
+  <claude-comment></claude-comment><claude-share></claude-share>
+</header>
+<section id="info" aria-live="polite">
+  <div id="tabs" class="seg" role="group" aria-label="Shelf" hidden><button id="tabC"></button><button id="tabG"></button></div>
+  <div id="text"><h2 id="name"></h2><p id="state"></p><dl id="facts"></dl><ul id="inside"></ul><p id="note"></p></div>
+  <div id="acts"></div>
+</section>
+<button class="nav" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="nav" id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<dialog id="finder" aria-label="Find in the collection">
+  <div class="top"><input id="q" type="search" placeholder="Search games and consoles" autocomplete="off" aria-label="Search"><button id="closeFind">Close</button></div>
+  <div id="chips" role="group" aria-label="Filter"></div>
+  <p id="count"></p><ul id="results"></ul>
+  <details><summary>Credits</summary><p>Console models come from Sketchfab through the Objaverse collection, made smaller and some recoloured. The PSone is a stand-in drawn for this page. Covers belong to their publishers and come from libretro-thumbnails, aldostools, x360db and Wikipedia.</p><ul id="credits"></ul></details>
+</dialog>
+<input id="photo" type="file" accept="image/*" hidden>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="gltf-loader.js"></script>
+<script src="data.js"></script>
+<script src="assets.js"></script>
+<script src="covers.js"></script>
+<script src="models.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
